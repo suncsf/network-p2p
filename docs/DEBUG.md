@@ -1,5 +1,21 @@
 # 本地调试 & 试用指南
 
+## F5 调试（VSCode，Windows / Linux 通用）
+
+项目已带 `.vscode/launch.json`（基于 electron-vite 官方调试配置）：
+
+- **Debug All**（推荐）：主进程 + 渲染进程一起调，选它按 F5。
+  - 主进程以 `electron-vite --sourcemap --watch` 启动（Node 调试器），
+    `src/main/**`、`src/preload/**` 的源码可直接打断点。
+  - 渲染进程通过 `REMOTE_DEBUGGING_PORT=9222` 以 Chrome 协议附加，
+    `src/renderer/**` 的 Vue 源码可直接打断点。
+- **Debug Main Process**：只调主进程，渲染进程断点不生效。
+
+使用步骤：侧边栏「运行和调试」→ 顶部选 `Debug All` → F5。
+
+> 环境变量 `REMOTE_DEBUGGING_PORT=9222` 由 launch.json 注入，渲染进程断点依赖它；
+> 若 9222 被占用，改 launch.json 里的端口即可（两处保持一致）。
+
 ## 一键启动（Linux，当前机器）
 
 ```bash
